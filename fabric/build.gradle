@@ -1,0 +1,48 @@
+ext.mod_id = 'heynightlib'
+version = rootProject.heynightlib_version
+
+architectury {
+    platformSetupLoomIde()
+    fabric()
+}
+
+configurations {
+    common {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentFabric.extendsFrom common
+
+    bundle {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+}
+
+dependencies {
+    add(rootProject.ext.modImpl, "net.fabricmc:fabric-loader:${rootProject.ext.fabric_loader_version}")
+    add(rootProject.ext.modImpl, "net.fabricmc.fabric-api:fabric-api:${rootProject.ext.fabric_api_version}")
+    add(rootProject.ext.modApi, "dev.architectury:architectury-fabric:${rootProject.ext.architectury_version}")
+
+    common(projectRef(':shared:heynight-lib:common')) { transitive = false }
+    compileOnlyApi(projectRef(':shared:heynight-lib:common')) { transitive = false }
+    bundle(project(path: ':shared:heynight-lib:common', configuration: 'transformProductionFabric')) { transitive = false }
+}
+
+processResources {
+    inputs.property 'version', project.version
+
+    filesMatching('fabric.mod.json') {
+        expand version: project.version
+    }
+}
+
+jar {
+    dependsOn configurations.bundle
+    from {
+        configurations.bundle.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}

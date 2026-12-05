@@ -1,0 +1,24 @@
+ext.mod_id = 'heynightlib'
+version = rootProject.heynightlib_version
+
+def mcVer = rootProject.ext.minecraft_version
+def compatSrcDir = mcVer.startsWith('26.')
+    ? 'src/mc_26/java'
+    : (mcVer == '1.21.1' ? 'src/mc_1_21_1/java' : 'src/mc_1_21_11/java')
+
+sourceSets {
+    main {
+        java {
+            srcDir compatSrcDir
+        }
+    }
+}
+
+architectury {
+    common(rootProject.enabled_platforms.split(','))
+}
+
+dependencies {
+    add(rootProject.ext.modImpl, "net.fabricmc:fabric-loader:${rootProject.ext.fabric_loader_version}")
+    add(rootProject.ext.modApi, "dev.architectury:architectury:${rootProject.ext.architectury_version}")
+}

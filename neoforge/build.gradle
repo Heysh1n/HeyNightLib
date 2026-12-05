@@ -1,0 +1,47 @@
+ext.mod_id = 'heynightlib'
+version = rootProject.heynightlib_version
+
+architectury {
+    platformSetupLoomIde()
+    neoForge()
+}
+
+configurations {
+    common {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentNeoForge.extendsFrom common
+
+    bundle {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+}
+
+dependencies {
+    neoForge "net.neoforged:neoforge:${rootProject.ext.neoforge_version}"
+    add(rootProject.ext.modApi, "dev.architectury:architectury-neoforge:${rootProject.ext.architectury_version}")
+
+    common(projectRef(':shared:heynight-lib:common')) { transitive = false }
+    compileOnlyApi(projectRef(':shared:heynight-lib:common')) { transitive = false }
+    bundle(project(path: ':shared:heynight-lib:common', configuration: 'transformProductionNeoForge')) { transitive = false }
+}
+
+processResources {
+    inputs.property 'version', project.version
+
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand version: project.version
+    }
+}
+
+jar {
+    dependsOn configurations.bundle
+    from {
+        configurations.bundle.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}

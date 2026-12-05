@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "heynightlib",
+  "version": "${version}",
+  "name": "HeyNightLib",
+  "description": "Shared core library for heynight-mods.",
+  "authors": [
+    "hs1n"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.hs1n.heynightlib.fabric.HeyNightLibFabric"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=1.21.1",
+    "java": ">=21",
+    "architectury": ">=13.0.0",
+    "fabric-api": "*"
+  }
+}
