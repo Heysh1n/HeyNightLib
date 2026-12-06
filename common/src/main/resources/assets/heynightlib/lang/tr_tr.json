@@ -1,0 +1,8 @@
+{
+  "heynightlib.anvil.warning.header": "⚠ Buyu Kaybi Uyarisi!",
+  "heynightlib.anvil.warning.lost_conflict": "Kaybolacak: %s (%s ile cakisiyor)",
+  "heynightlib.anvil.warning.lost_incompatible": "Kaybolacak: %s (esya ile uyumsuz)",
+  "heynightlib.anvil.warning.lost_generic": "Kaybolacak: %s",
+  "heynightlib.anvil.warning.downgraded": "Seviye dusecek: %s -> svy %d",
+  "heynightlib.anvil.warning.banner": "⚠ Birlestirme kaybi: %s"
+}

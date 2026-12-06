@@ -5,7 +5,8 @@ license = "MIT"
 [[mods]]
 modId = "heynightlib"
 version = "${version}"
-displayName = "HeyNightLib"
+displayName = "Hey Night Lib"
+logoFile = "assets/heynightlib/icon.png"
 authors = "hs1n"
 description = '''
 Shared core library for heynight-mods.

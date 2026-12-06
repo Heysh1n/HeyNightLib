@@ -1,0 +1,8 @@
+{
+  "heynightlib.anvil.warning.header": "⚠ Внимание: потеря чар!",
+  "heynightlib.anvil.warning.lost_conflict": "Будет потеряно: %s (конфликт с %s)",
+  "heynightlib.anvil.warning.lost_incompatible": "Будет потеряно: %s (несовместимо с предметом)",
+  "heynightlib.anvil.warning.lost_generic": "Будет потеряно: %s",
+  "heynightlib.anvil.warning.downgraded": "Уровень понизится: %s -> ур. %d",
+  "heynightlib.anvil.warning.banner": "⚠ Скрещивание уничтожит: %s"
+}

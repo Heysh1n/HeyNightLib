@@ -252,7 +252,7 @@ public final class TextFormatter {
         }
         Integer rgb = resolveColorRgb(colorToken);
         if (rgb != null) {
-            if (current.getColor() != null) {
+            if (current.getColor() != null && colorStack.size() < 64) {
                 colorStack.push(current.getColor());
             }
             return new TagResult(current.withColor(TextColor.fromRgb(rgb)));
@@ -409,6 +409,15 @@ public final class TextFormatter {
     private static Integer parseHexRgb(String hex) {
         if (hex == null || hex.length() != 6) {
             return null;
+        }
+        for (int i = 0; i < 6; i++) {
+            char c = hex.charAt(i);
+            boolean valid = (c >= '0' && c <= '9')
+                    || (c >= 'a' && c <= 'f')
+                    || (c >= 'A' && c <= 'F');
+            if (!valid) {
+                return null;
+            }
         }
         try {
             return Integer.parseInt(hex, 16) & 0xFFFFFF;

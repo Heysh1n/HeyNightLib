@@ -2,12 +2,13 @@
   "schemaVersion": 1,
   "id": "heynightlib",
   "version": "${version}",
-  "name": "HeyNightLib",
+  "name": "Hey Night Lib",
   "description": "Shared core library for heynight-mods.",
   "authors": [
     "hs1n"
   ],
   "license": "MIT",
+  "icon": "assets/heynightlib/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [

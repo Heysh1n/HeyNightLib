@@ -7,11 +7,19 @@ public final class EnvHelper {
     private EnvHelper() {}
 
     public static boolean isDedicatedServer() {
-        return Platform.getEnvironment() == Env.SERVER;
+        try {
+            return Platform.getEnvironment() == Env.SERVER;
+        } catch (AssertionError | LinkageError ignored) {
+            return false;
+        }
     }
 
     public static boolean isClient() {
-        return Platform.getEnvironment() == Env.CLIENT;
+        try {
+            return Platform.getEnvironment() == Env.CLIENT;
+        } catch (AssertionError | LinkageError ignored) {
+            return false;
+        }
     }
 
     public static void runOnClient(Runnable action) {

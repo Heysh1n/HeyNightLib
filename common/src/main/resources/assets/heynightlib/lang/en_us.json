@@ -1,0 +1,8 @@
+{
+  "heynightlib.anvil.warning.header": "⚠ Enchantment Loss Warning!",
+  "heynightlib.anvil.warning.lost_conflict": "Will be lost: %s (conflicts with %s)",
+  "heynightlib.anvil.warning.lost_incompatible": "Will be lost: %s (incompatible with item)",
+  "heynightlib.anvil.warning.lost_generic": "Will be lost: %s",
+  "heynightlib.anvil.warning.downgraded": "Will be downgraded: %s -> lvl %d",
+  "heynightlib.anvil.warning.banner": "⚠ Merge will lose: %s"
+}
