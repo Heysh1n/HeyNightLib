@@ -1,111 +1,80 @@
-# HeyNightLib
+<div align="center">
+  <img src="https://i.imgur.com/8K2v9pL.png" alt="HeyNightLib" width="128" />
+  <h1>HeyNightLib</h1>
+  <p>Shared multi-loader core library (<code>heynightlib</code>) for Architectury-based Minecraft mods on Fabric and NeoForge.</p>
+  <p>
+    <img src="https://img.shields.io/badge/Minecraft-1.21.1--26.3-blueviolet" alt="Minecraft" />
+    <img src="https://img.shields.io/badge/Loaders-Fabric%20%7C%20NeoForge-ff4081" alt="Loaders" />
+    <img src="https://img.shields.io/badge/Java-21%20%7C%2025-orange" alt="Java" />
+    <img src="https://img.shields.io/badge/License-MIT-green" alt="License" />
+  </p>
+</div>
 
-Shared multi-loader library (`heynightlib`) for Architectury-based Minecraft mods on Fabric and NeoForge.
+> **Note on Source & Builds:** This repository is a public release mirror and issue tracker for the module. The full multi-module Gradle workspace (`versions/*.properties`, root build scripts, and shared tooling) is maintained in a private monorepo, so standalone builds from this mirror are not supported. Pre-built release JARs are available under **Releases**.
+---
 
-- **Minecraft**: `1.21.1` – `26.3`
-- **Loaders**: Fabric, NeoForge (Architectury)
-- **Java**: `21` (`1.21.x`) / `25` (`26.x`)
-- **Environment**: Client & Server
-- **License**: MIT
+<p><img src="https://i.imgur.com/a95OeMy.png" alt="About"></p>
+
+**HeyNightLib** provides shared configuration handling, rich text parsing, asynchronous skin resolution, anvil enchantment conflict analysis, and permission bridges across Fabric and NeoForge. Cross-version Minecraft and Authlib differences are abstracted behind compatibility adapters (`mc_1_21_1`, `mc_1_21_11`, `mc_26`).
 
 ---
 
-<p><img src="https://raw.githubusercontent.com/Heysh1n/heynight-mods/main/docs/banners/about.png" alt="About" width="260"></p>
+<p><img src="https://i.imgur.com/hUmgCjE.png" alt="Features"></p>
 
-HeyNightLib provides version-independent utility, security, configuration, text formatting, skin resolution, and permission primitives shared across `heynight-mods` modules. Version-specific Minecraft and Authlib differences are isolated in per-version source sets (`mc_1_21_1`, `mc_1_21_11`, `mc_26`).
-
----
-
-<p><img src="https://raw.githubusercontent.com/Heysh1n/heynight-mods/main/docs/banners/features.png" alt="Features" width="260"></p>
-
-### Public API Modules
-
-| Module | Package | Side | Description |
-| :--- | :--- | :--- | :--- |
-| `PathSecurity` | `com.hs1n.heynightlib.util` | Server | Canonical path containment (`assertWithinDirectory`, `resolveSafeChild`, `resolveSafeSiblingTemp`) and strict filename validation (`^[a-zA-Z0-9_-]{1,64}$`) preventing Path Traversal and symlink escapes. |
-| `SkinResolver` | `com.hs1n.heynightlib.util` | Server | Asynchronous player skin and skull resolver with 24h positive / 30m negative cache, 6-source lookup cascade (online player, Mojang, Ely.by, TLauncher, LittleSkin, Minotar), `resolveFromCustomSourceAsync`, SSRF/DNS private-IP & metadata blocking, trusted texture domain whitelist, and Steve/Alex fallbacks. |
-| `SimpleJsonConfig<T>` | `com.hs1n.heynightlib.config` | Common | Gson-backed JSON configuration container (`config/<name>.json`) with atomic writes, `PathSecurity` validation, `get()`, `load()`, `reload()`, and `save()`. |
-| `TextFormatter` | `com.hs1n.heynightlib.util` | Common | Server-safe rich text parser converting MiniMessage-style tags (`<red>`, `<#RRGGBB>`, `<gradient:#HEX1:#HEX2>`, `<bold>`, `<!italic>`) and legacy `&` / `&#RRGGBB` codes into `MutableComponent` trees with nesting depth limits. |
-| `EnchantmentMergeAnalyzer` / `AnvilGuard` | `com.hs1n.heynightlib.util` | Common | Pre-merge anvil enchantment analyzer detecting mutually exclusive groups, incompatible item transfers, overwrites, and level downgrades, with localized (`en_us`, `ru_ru`, `tr_tr`) banner and tooltip warnings. |
-| `PermissionService` | `com.hs1n.heynightlib.permission` | Server | Multi-backend permission and role bridge (`registerRoleScheme`, `resolveRank`, `syncExclusiveRole`, `hasPermission`, `getPrefix`) supporting LuckPerms reflection hooks, Fabric Permissions API v0, NeoForge `PermissionAPI`, JSON fallback (`config/heynightlib_permissions.json`), and vanilla OP levels. |
-| `HudDrawHelper` | `com.hs1n.heynightlib.client` | Client | Cross-version HUD drawing utilities (`drawTexture`, `drawTextureTinted`, `drawProgressBar`, `drawPanel`, `fillCircle`, `drawCircleOutline`). |
-| `EnvHelper` / `ModCompat` | `com.hs1n.heynightlib.util` | Common | Environment side checks and `@ExpectPlatform` mod presence detection. |
+| Module | Package | Description |
+| :--- | :--- | :--- |
+| `PathSecurity` | `com.hs1n.heynightlib.util` | Canonical path containment and strict filename validation (`^[a-zA-Z0-9_-]{1,64}$`). |
+| `SkinResolver` | `com.hs1n.heynightlib.util` | Non-blocking skin resolver with caching, SSRF/private-IP blocking, and domain whitelisting. |
+| `SimpleJsonConfig<T>` | `com.hs1n.heynightlib.config` | Gson-backed JSON configuration loader (`config/<name>.json`) with atomic writes. |
+| `TextFormatter` | `com.hs1n.heynightlib.util` | Server-safe parser converting MiniMessage tags and legacy `&` / `&#RRGGBB` codes into `MutableComponent`. |
+| `EnchantmentMergeAnalyzer` / `AnvilGuard` | `com.hs1n.heynightlib.util` | Pre-merge anvil enchantment analyzer detecting incompatible groups, overwrites, and level downgrades. |
+| `PermissionService` | `com.hs1n.heynightlib.permission` | Role scheme and permission bridge for LuckPerms, Fabric Permissions API, NeoForge `PermissionAPI`, and vanilla OP fallback. |
+| `HudDrawHelper` | `com.hs1n.heynightlib.client` | Cross-version client HUD rendering primitives. |
 
 ---
 
-<p><img src="https://raw.githubusercontent.com/Heysh1n/heynight-mods/main/docs/banners/dependencies.png" alt="Dependencies" width="260"></p>
+<p><img src="https://i.imgur.com/O3GSUy9.png" alt="Dependencies"></p>
 
-### Required Dependencies
-
-- **Architectury API** (`>= 13.0.0`): [GitHub](https://github.com/architectury/architectury-api)
-- **Fabric API** (Fabric only): [GitHub](https://github.com/FabricMC/fabric)
+- **Architectury API** (`>= 13.0.0`) — Required
+- **Fabric API** — Required on Fabric
+- **LuckPerms** — Optional (soft reflection)
 
 ### Gradle Installation
-
-Add repositories in `build.gradle`:
 
 ```groovy
 repositories {
     maven {
         name = "Modrinth"
-        url = "https://api.modrinth.com/maven"
+        url = "[https://api.modrinth.com/maven](https://api.modrinth.com/maven)"
         content {
             includeGroup "maven.modrinth"
         }
     }
     maven {
         name = "Architectury"
-        url = "https://maven.architectury.dev/"
+        url = "[https://maven.architectury.dev/](https://maven.architectury.dev/)"
     }
 }
-```
 
-#### Fabric (`build.gradle`)
-
-```groovy
 dependencies {
+    // Fabric
     modImplementation "maven.modrinth:heynightlib:${project.heynightlib_version}-fabric"
     modImplementation "dev.architectury:architectury-fabric:${project.architectury_version}"
-}
-```
 
-#### NeoForge (`build.gradle`)
-
-```groovy
-dependencies {
+    // NeoForge
     implementation "maven.modrinth:heynightlib:${project.heynightlib_version}-neoforge"
     implementation "dev.architectury:architectury-neoforge:${project.architectury_version}"
 }
 ```
+### Powered by "Hey Night Lib"
 
-*(For unmapped MC `26.x` Loom builds using `dev.architectury.loom-no-remap`, use `implementation` on both loaders.)*
-
----
-
-<p><img src="https://raw.githubusercontent.com/Heysh1n/heynight-mods/main/docs/banners/architecture.png" alt="Architecture" width="260"></p>
-
-```text
-shared/heynight-lib/
-├── common/src/
-│   ├── main/java/com/hs1n/heynightlib/
-│   │   ├── config/SimpleJsonConfig.java
-│   │   ├── permission/{LuckPermsBridge, PermissionService, PermissionsConfig, PlatformPermissionBridge, RoleChangeListener}.java
-│   │   └── util/{AnvilGuard, EnchantmentMergeAnalyzer, EnvHelper, ModCompat, PathSecurity, SkinResolver, TextFormatter}.java
-│   ├── mc_1_21_1/java/com/hs1n/heynightlib/{client/HudDrawHelper, permission/VanillaPermissionCompat, util/SkinProfileCompat}.java
-│   ├── mc_1_21_11/java/com/hs1n/heynightlib/{client/HudDrawHelper, permission/VanillaPermissionCompat, util/SkinProfileCompat}.java
-│   └── mc_26/java/com/hs1n/heynightlib/{client/HudDrawHelper, permission/VanillaPermissionCompat, util/SkinProfileCompat}.java
-├── fabric/
-└── neoforge/
-```
-
----
-
-### Powered by HeyNightLib
-
+<div style="display: flex; gap: 3%">
 <p>
-  <a href="https://github.com/Heysh1n/RhythmCraft"><img src="https://raw.githubusercontent.com/Heysh1n/heynight-mods/main/docs/icons/RhythmCraft.png" alt="RhythmCraft" width="64" height="64"></a>
-  <a href="https://github.com/Heysh1n/StaffCore"><img src="https://raw.githubusercontent.com/Heysh1n/heynight-mods/main/docs/icons/StaffCore.png" alt="StaffCore" width="64" height="64"></a>
+  <a href="https://modrinth.com/mod/rhythmcraft"><img src="https://i.imgur.com/xmfhjCQ.png" alt="RhythmCraft" width="128" height="auto"></a>
+
+<a href="https://modrinth.com/mod/staffcore"><img src="https://i.imgur.com/FoGYdpr.png" alt="StaffCore" width="128" height="128"></a>
 </p>
+</div>
 
 - [RhythmCraft](https://github.com/Heysh1n/RhythmCraft) — Server-authoritative rhythm minigames integrated into vanilla mechanics.
 - [StaffCore](https://github.com/Heysh1n/StaffCore) — Server-side moderation suite, PIN gate, Demorgan dimension, MobDisguise, and chest GUIs.
