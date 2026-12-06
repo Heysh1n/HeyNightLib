@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://i.imgur.com/PE97aWD.png" alt="HeyNightLib" width="128" />
+  <img style="border-radius: 20px;" src="https://i.imgur.com/PE97aWD.png" alt="HeyNightLib" width="128" />
   <h1>HeyNightLib</h1>
   <p>Shared multi-loader core library (<code>heynightlib</code>) for Architectury-based Minecraft mods on Fabric and NeoForge.</p>
   <p>
