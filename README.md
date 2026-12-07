@@ -77,4 +77,4 @@ dependencies {
 </div>
 
 - [RhythmCraft](https://github.com/Heysh1n/RhythmCraft) — Server-authoritative rhythm minigames integrated into vanilla mechanics.
-- [StaffCore](https://github.com/Heysh1n/StaffCore) — Server-side moderation suite, PIN gate, Demorgan dimension, MobDisguise, and chest GUIs.
+- [NightStaff](https://github.com/Heysh1n/NightStaff) — Server-side moderation suite, PIN gate, Demorgan dimension, MobDisguise, and chest GUIs.
