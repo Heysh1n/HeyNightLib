@@ -45,14 +45,14 @@
 repositories {
     maven {
         name = "Modrinth"
-        url = "[https://api.modrinth.com/maven](https://api.modrinth.com/maven)"
+        url = "https://api.modrinth.com/maven"
         content {
             includeGroup "maven.modrinth"
         }
     }
     maven {
         name = "Architectury"
-        url = "[https://maven.architectury.dev/](https://maven.architectury.dev/)"
+        url = "https://maven.architectury.dev/"
     }
 }
 
@@ -70,11 +70,11 @@ dependencies {
 
 <div style="display: flex; gap: 3%">
 <p>
-  <a href="https://modrinth.com/mod/rhythmcraft"><img src="https://i.imgur.com/xmfhjCQ.png" alt="RhythmCraft" width="128" height="auto"></a>
+  <a href="https://github.com/hey-night/RhythmCraft"><img src="https://i.imgur.com/xmfhjCQ.png" alt="RhythmCraft" width="128" height="auto"></a>
 
-<a href="https://modrinth.com/mod/staffcore"><img src="https://i.imgur.com/FoGYdpr.png" alt="StaffCore" width="128" height="128"></a>
+<a href="https://github.com/hey-night/NightStaff"><img src="https://i.imgur.com/FoGYdpr.png" alt="NightStaff" width="128" height="128"></a>
 </p>
 </div>
 
-- [RhythmCraft](https://github.com/Heysh1n/RhythmCraft) — Server-authoritative rhythm minigames integrated into vanilla mechanics.
-- [NightStaff](https://github.com/Heysh1n/NightStaff) — Server-side moderation suite, PIN gate, Demorgan dimension, MobDisguise, and chest GUIs.
+- [RhythmCraft](https://github.com/hey-night/RhythmCraft) — Server-authoritative rhythm minigames integrated into vanilla mechanics.
+- [NightStaff](https://github.com/hey-night/NightStaff) — Server-side moderation suite, PIN gate, Demorgan dimension, MobDisguise, and chest GUIs.
